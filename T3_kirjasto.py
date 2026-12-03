@@ -23,24 +23,26 @@ def lisaa_kirja(nimi, kirjoittaja):
         "INSERT INTO kirjat (nimi, kirjoittaja) VALUES (?, ?)",
         (nimi, kirjoittaja),
     )
-
+    yhteys.commit()
+ 
 
 def hae_kirjat(hakusana):
-    sql = "SELECT * FROM kirjat WHERE nimi LIKE '%" + hakusana + "%'"
-    return yhteys.execute(sql).fetchall()
+    sql = "SELECT * FROM kirjat WHERE nimi LIKE ?"
+    return yhteys.execute(sql, ("%" + hakusana + "%",)).fetchall()
 
 
 def lainaa(kirja_id, eraantyy):
     yhteys.execute(
-        "UPDATE kirjat SET lainassa = 1, eraantyy = ? WHERE id = ?",
-        (eraantyy.isoformat(), kirja_id),
-    )
+    "UPDATE kirjat SET lainassa = 1, eraantyy = ? WHERE id = ?",
+    (eraantyy.isoformat(), kirja_id),
+)
+yhteys.commit()
 
 
 def myohastymismaksu(eraantyy, palautettu):
     paivia = (palautettu - eraantyy).days
-    if paivia >= 0:
-        return (paivia + 1) * 0.50
+    if paivia > 0:
+        return paivia * 0.50
     return 0
 
 
