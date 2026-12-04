@@ -26,7 +26,7 @@ def main():
     tehtavat = lue_tehtavat()
     while True:
         print()
-        print("1) Näytä  2) Lisää  0) Lopeta")
+        print("1) Näytä  2) Lisää  3) Poista tehtävä numeron mukaan  0) Lopeta")
         valinta = input("Valinta: ")
         if valinta == "1":
             tulosta(tehtavat)
@@ -35,6 +35,20 @@ def main():
             if uusi:
                 tehtavat.append(uusi)
                 tallenna_tehtavat(tehtavat)
+        elif valinta == "3":
+            tulosta(tehtavat)
+            if tehtavat:
+                try:
+                    numero = int(input("Poistettavan tehtävän numero: "))
+                except ValueError:
+                    print("Anna kelvollinen numero.")
+                    continue
+                if 1 <= numero <= len(tehtavat):
+                    poistettu = tehtavat.pop(numero - 1)
+                    tallenna_tehtavat(tehtavat)
+                    print("Poistettu:", poistettu)
+                else:
+                    print("Tuntematon tehtävän numero.")
         elif valinta == "0":
             break
         else:
